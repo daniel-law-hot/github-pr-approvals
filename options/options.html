@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dev Toolbox - Settings</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif;
+      margin: 0;
+      padding: 24px;
+      max-width: 640px;
+    }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    h2 { font-size: 16px; margin: 0 0 4px; }
+    p.lede { margin: 0 0 16px; opacity: 0.75; }
+    section {
+      padding: 20px 0;
+      border-top: 1px solid #8c959f55;
+    }
+    section:target h2 { color: #1f883d; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      font: inherit;
+      font-family: ui-monospace, Consolas, monospace;
+      border: 1px solid #8c959f;
+      border-radius: 6px;
+      background: Field;
+      color: FieldText;
+    }
+    select, input[type="time"] {
+      padding: 5px 8px;
+      font: inherit;
+      border: 1px solid #8c959f;
+      border-radius: 6px;
+      background: Field;
+      color: FieldText;
+    }
+    .inline { display: flex; gap: 8px; align-items: center; }
+    .field { margin-bottom: 20px; }
+    .hint { font-size: 12px; opacity: 0.7; margin-top: 6px; }
+    .row { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+    button {
+      font: inherit;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid #8c959f;
+      background: ButtonFace;
+      color: ButtonText;
+      cursor: pointer;
+    }
+    button.primary { background: #1f883d; border-color: #1f883d; color: #fff; }
+    .status { font-size: 13px; min-height: 20px; margin-top: 12px; }
+    .status.ok { color: #1a7f37; }
+    .status.err { color: #cf222e; }
+    details { margin-top: 20px; }
+    summary { cursor: pointer; font-weight: 600; }
+    ol { padding-left: 20px; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Dev Toolbox</h1>
+  <p class="lede">Switch tools on and off from the toolbar popup. Settings for each live here.</p>
+
+  <section id="github">
+    <h2>GitHub connection</h2>
+    <p class="lede">Shared by every tool that reads from GitHub.</p>
+
+    <div class="field">
+      <label for="githubToken">Personal access token</label>
+      <input id="githubToken" type="password" placeholder="ghp_... or github_pat_..." autocomplete="off" spellcheck="false">
+      <div class="hint">
+        Stored locally in this browser profile only, and sent nowhere except api.github.com.
+      </div>
+    </div>
+
+    <div class="row">
+      <button id="saveToken" class="primary">Save</button>
+      <button id="testToken">Test token</button>
+      <button id="clearToken">Clear</button>
+    </div>
+    <div id="githubStatus" class="status"></div>
+
+    <details>
+      <summary>Creating the token</summary>
+      <ol>
+        <li><strong>Fine-grained</strong> (preferred): GitHub &rarr; Settings &rarr; Developer settings &rarr;
+          Personal access tokens &rarr; Fine-grained tokens. Grant the repos you review
+          <code>Pull requests: Read-only</code> and <code>Metadata: Read-only</code>.</li>
+        <li><strong>Classic</strong>: tick the <code>repo</code> scope (or just <code>public_repo</code>
+          if every repo you review is public).</li>
+        <li>If your org enforces SAML SSO, open the token list and click
+          <em>Configure SSO &rarr; Authorize</em> for that org, or every lookup returns a 403.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section id="ado">
+    <h2>Azure DevOps connection</h2>
+    <p class="lede">Used by the review timer to find a ticket's billing VSO
+      (<code>Custom.BillingVSOnumber</code>) in Azure DevOps (ADO).</p>
+
+    <div class="field">
+      <label for="adoOrg">Organisation URL</label>
+      <input id="adoOrg" type="text" placeholder="https://dev.azure.com/your-org or https://your-org.visualstudio.com" autocomplete="off" spellcheck="false">
+      <div class="hint">The address you open Azure DevOps boards at, up to the organisation name.</div>
+    </div>
+
+    <div class="field">
+      <label for="adoToken">Personal access token (optional)</label>
+      <input id="adoToken" type="password" placeholder="Leave blank to use your browser sign-in" autocomplete="off" spellcheck="false">
+      <div class="hint">
+        Blank: requests use the Azure DevOps session you're signed into in this browser.
+        Only add a PAT (scope <code>Work Items: Read</code>) if that doesn't work.
+        Stored locally and sent only to the organisation above.
+      </div>
+    </div>
+
+    <div class="row">
+      <button id="saveAdo" class="primary">Save</button>
+      <button id="testAdo">Test connection</button>
+    </div>
+    <div id="adoStatus" class="status"></div>
+  </section>
+
+  <section id="pr-approvals">
+    <h2>PR approvals</h2>
+    <p class="lede">Adds approval, changes-requested and pending-review counts to each row on your pull request lists.</p>
+
+    <div class="field">
+      <label for="metaSelector">Badge placement selector (optional)</label>
+      <input id="metaSelector" type="text" placeholder="e.g. div[class*=&quot;etadataContainer&quot;]" spellcheck="false">
+      <div class="hint">
+        A CSS selector, matched inside each row, for the container holding the
+        status / checks / comments columns. Leave blank to auto-detect. Only needed if
+        the badge lands in the wrong spot after a GitHub redesign. Saved as you type.
+      </div>
+    </div>
+    <label style="font-weight:400"><input id="debug" type="checkbox"> Log each detected row to the page console</label>
+  </section>
+
+  <section id="review-timer">
+    <h2>Review timer</h2>
+    <p class="lede">Times PR reviews against the AB# VSO and lists them on your time entry page.</p>
+
+    <div class="field">
+      <label for="resetDay">Weekly reset</label>
+      <div class="inline">
+        <select id="resetDay" aria-label="Reset day">
+          <option value="1" selected>Monday</option>
+          <option value="2">Tuesday</option>
+          <option value="3">Wednesday</option>
+          <option value="4">Thursday</option>
+          <option value="5">Friday</option>
+          <option value="6">Saturday</option>
+          <option value="0">Sunday</option>
+        </select>
+        <input id="resetTime" type="time" value="10:00" aria-label="Reset time">
+      </div>
+      <div class="hint">
+        Logged reviews and unsubmitted timers from before the most recent reset are
+        deleted, whether or not they were added on the time entry page. Moving the reset later in
+        the week deletes anything before the new point straight away. Saved as you change it.
+      </div>
+    </div>
+  </section>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "Dev Toolbox",
+  "version": "2.3.0",
+  "description": "Small, switchable tools for GitHub and the rest of the dev day. Toggle each one from the toolbar popup.",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://dev.azure.com/*",
+    "https://*.visualstudio.com/*",
+    "https://github.com/*",
+    "http://tardis/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/pulls*",
+        "https://github.com/*/*/pulls*"
+      ],
+      "js": [
+        "shared/tool-runtime.js",
+        "tools/pr-approvals/content.js"
+      ],
+      "css": [
+        "tools/pr-approvals/content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://github.com/*"
+      ],
+      "js": [
+        "shared/tool-runtime.js",
+        "tools/review-timer/github.js"
+      ],
+      "css": [
+        "tools/review-timer/content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://tardis/*"
+      ],
+      "js": [
+        "shared/tool-runtime.js",
+        "tools/review-timer/time-entry.js"
+      ],
+      "css": [
+        "tools/review-timer/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options/options.html",
+  "action": {
+    "default_title": "Dev Toolbox",
+    "default_popup": "popup/popup.html"
+  }
+}

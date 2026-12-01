@@ -1,0 +1,224 @@
+/* ------------------------------------------------------------------ */
+/* GitHub: bar inside "Finish your review". Uses GitHub's theme vars.  */
+/* ------------------------------------------------------------------ */
+
+.rvt-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--borderColor-default, #d1d9e0);
+  font-size: 12px;
+  color: var(--fgColor-muted, #59636e);
+  background: var(--bgColor-muted, #f6f8fa);
+}
+
+.rvt-bar svg { flex: 0 0 auto; color: var(--fgColor-accent, #0969da); }
+
+.rvt-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--fgColor-default, #1f2328);
+}
+
+.rvt-billed { font-weight: 600; color: var(--fgColor-success, #1a7f37); }
+
+.rvt-vso { display: inline-flex; align-items: center; gap: 2px; margin: 0; font-weight: 600; }
+/* The VSO box was clipping its last digit inside the review dialog. Rather
+   than guess which GitHub rule shrinks it (border-box sizing, an inherited
+   max-width, or flex shrinking in the wrapping bar), give it a fixed width
+   with room for 8+ digits and block every way it could get narrower. */
+.rvt-bar .rvt-vso {
+  flex: 0 0 auto !important;
+  white-space: nowrap;
+}
+.rvt-bar .rvt-vso input {
+  box-sizing: content-box !important;
+  width: 10ch !important;
+  min-width: 10ch !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+  padding: 1px 6px !important;
+  text-overflow: clip;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--borderColor-default, #d1d9e0);
+  border-radius: 4px;
+  color: var(--fgColor-default, #1f2328);
+  background: var(--bgColor-default, #fff);
+}
+
+.rvt-billing.rvt-redirect { font-weight: 600; color: var(--fgColor-accent, #0969da); }
+.rvt-billing.rvt-warn { color: var(--fgColor-attention, #9a6700); cursor: help; }
+
+.rvt-log { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 0 auto; font-weight: 400; cursor: pointer; }
+
+.rvt-bar.rvt-paused .rvt-time { opacity: 0.6; }
+.rvt-bar.rvt-novso .rvt-vso input { border-color: var(--borderColor-attention-emphasis, #9a6700); }
+.rvt-bar.rvt-off .rvt-billed,
+.rvt-bar.rvt-off .rvt-vso { opacity: 0.4; text-decoration: line-through; }
+
+/* ------------------------------------------------------------------ */
+/* Time entry page: floating panel. The page has no theme vars, so fixed colours. */
+/* ------------------------------------------------------------------ */
+
+.rvt-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  width: 460px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 12px 14px;
+  font: 13px/1.4 -apple-system, "Segoe UI", system-ui, sans-serif;
+  color: #1f2328;
+  background: #fff;
+  border: 1px solid #d1d9e0;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(31, 35, 40, 0.18);
+  text-align: left;
+}
+
+.rvt-panel.rvt-collapsed { width: auto; }
+
+.rvt-head { display: flex; align-items: center; gap: 8px; }
+.rvt-head strong { font-size: 14px; }
+.rvt-count {
+  padding: 0 8px;
+  border-radius: 2em;
+  font-size: 12px;
+  background: #ddf4ff;
+  color: #0969da;
+}
+.rvt-head .rvt-link { margin-left: auto; }
+
+.rvt-sub { margin-top: 6px; font-size: 12px; color: #59636e; }
+.rvt-empty { margin-top: 10px; color: #59636e; }
+
+.rvt-list { list-style: none; margin: 10px 0 0; padding: 0; }
+
+/* One review per row, two lines high. */
+.rvt-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 0;
+  border-top: 1px solid #d1d9e0;
+}
+.rvt-row.rvt-done { opacity: 0.55; }
+
+.rvt-line1,
+.rvt-line2 { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+.rvt-pr { font-weight: 600; font-family: ui-monospace, Consolas, monospace; font-size: 12px; white-space: nowrap; }
+.rvt-real { font-size: 12px; color: #59636e; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rvt-real::before { content: "("; }
+.rvt-real::after { content: ")"; }
+/* Date at the far right of line 1. */
+.rvt-day { margin-left: auto; font-size: 12px; color: #59636e; white-space: nowrap; }
+
+.rvt-tag { padding: 0 6px; border-radius: 2em; font-size: 11px; white-space: nowrap; }
+.rvt-tag-done { background: #dafbe1; color: #1a7f37; }
+.rvt-tag-pending { background: #fff8c5; color: #9a6700; border: 1px solid #d4a72c66; }
+.rvt-tag-warn { background: #ffebe9; color: #cf222e; border: 1px solid #ff818266; cursor: help; }
+
+.rvt-vso-id { font-weight: 600; white-space: nowrap; }
+.rvt-via { font-size: 12px; color: #59636e; white-space: nowrap; }
+/* Review count and buttons pushed to the right of line 2. */
+.rvt-n { margin-left: auto; font-size: 12px; color: #59636e; white-space: nowrap; }
+
+.rvt-actions { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; font-size: 12px; }
+.rvt-reason { color: #9a6700; }
+
+.rvt-tag-edited { background: #eef1f4; color: #59636e; border: 1px solid #d1d9e0; cursor: help; }
+
+/* Icon-only pen, sized to match the copy button. */
+.rvt-btn.rvt-edit-btn { display: inline-grid; place-items: center; padding: 3px 5px; color: #59636e; }
+.rvt-btn.rvt-edit-btn svg { display: block; }
+
+/* Split buttons sharing one rounded outline:
+     [✎|Fill 0.5h]        view
+     [Save| 0.5 h |✕]     editing the hours */
+.rvt-split { display: inline-flex; align-items: stretch; }
+.rvt-split > * { border-radius: 0; }
+.rvt-split > * + * { margin-left: -1px; } /* collapse the shared borders */
+.rvt-split > :first-child { border-radius: 6px 0 0 6px; }
+.rvt-split > :last-child { border-radius: 0 6px 6px 0; }
+
+/* Middle segment of the editor: looks like part of the button group. */
+.rvt-edit-field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid #d1d9e0;
+  background: #fff;
+  cursor: text;
+}
+.rvt-edit-field:focus-within { z-index: 1; border-color: #0969da; box-shadow: inset 0 0 0 1px #0969da; }
+.rvt-edit-field.rvt-edit-bad { z-index: 1; border-color: #cf222e; background: #ffebe9; box-shadow: inset 0 0 0 1px #cf222e; }
+.rvt-panel input.rvt-edit {
+  width: 4ch;
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+.rvt-unit { font-size: 12px; color: #59636e; }
+.rvt-btn.rvt-save { font-weight: 600; color: #1a7f37; }
+
+.rvt-btn.rvt-btn-err { color: #cf222e; border-color: #ff8182; cursor: help; }
+
+.rvt-btn.rvt-copy {
+  display: inline-grid;
+  place-items: center;
+  padding: 3px 5px;
+  color: #59636e;
+}
+.rvt-btn.rvt-copy svg { display: block; }
+.rvt-btn.rvt-copy.rvt-copied { color: #1a7f37; border-color: #1a7f37; }
+
+
+.rvt-btn {
+  padding: 2px 10px;
+  font: inherit;
+  font-size: 12px;
+  border: 1px solid #d1d9e0;
+  border-radius: 6px;
+  color: #1f2328;
+  background: #f6f8fa;
+  cursor: pointer;
+}
+.rvt-btn:hover { background: #eef1f4; }
+.rvt-btn.rvt-link,
+a.rvt-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0969da;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.rvt-btn.rvt-primary {
+  margin-top: 8px;
+  width: 100%;
+  padding: 5px 10px;
+  color: #fff;
+  background: #1f883d;
+  border-color: #1f883d;
+}
+
+/* Inputs we've written into, until the page is saved. */
+input.rvt-filled {
+  outline: 2px solid #1f883d !important;
+  background: #dafbe1 !important;
+}

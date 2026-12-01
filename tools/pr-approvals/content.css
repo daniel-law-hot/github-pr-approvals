@@ -1,0 +1,93 @@
+/* Badge styling. GitHub's own CSS custom properties are used where they
+   exist so the badge follows light/dark/dimmed themes automatically, with
+   hard-coded fallbacks for older page versions. */
+
+.ghpr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid var(--borderColor-default, #d1d9e0);
+  border-radius: 2em;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fgColor-muted, #59636e);
+  background: var(--bgColor-muted, transparent);
+  vertical-align: middle;
+  cursor: default;
+}
+
+/* Sitting in its own metadata column: the column supplies the spacing. */
+.ghpr-badge.ghpr-incolumn {
+  margin-left: 0;
+}
+
+.ghpr-badge.ghpr-standalone {
+  margin-left: auto;
+}
+
+/* The injected column and header borrow GitHub's Comments-column classes for
+   font and alignment, but those are sized for a bare icon + digit. Force the
+   track to fit the pill; !important because we are overriding a single hashed
+   class of equal specificity whose stylesheet order we do not control. */
+.ghpr-column,
+.ghpr-header {
+  width: auto !important;
+  min-width: max-content !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+}
+
+/* If the metadata container is a grid sized for exactly three columns, make
+   the implicit fourth track flow sideways instead of wrapping to a new row. */
+.ghpr-host {
+  grid-auto-flow: column;
+}
+
+.ghpr-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ghpr-part svg {
+  display: block;
+}
+
+.ghpr-approvals {
+  color: var(--fgColor-success, #1a7f37);
+}
+
+.ghpr-changes {
+  color: var(--fgColor-danger, #cf222e);
+}
+
+.ghpr-pending {
+  color: var(--fgColor-attention, #9a6700);
+}
+
+/* Fully approved: make the whole pill read as green at a glance. */
+.ghpr-badge.ghpr-approved {
+  border-color: var(--borderColor-success-emphasis, #1a7f37);
+  background: var(--bgColor-success-muted, rgba(26, 127, 55, 0.1));
+}
+
+/* Something is blocking: red edge wins over the green count. */
+.ghpr-badge.ghpr-blocked {
+  border-color: var(--borderColor-danger-emphasis, #cf222e);
+  background: var(--bgColor-danger-muted, rgba(207, 34, 46, 0.1));
+}
+
+.ghpr-badge.ghpr-loading {
+  opacity: 0.5;
+}
+
+.ghpr-badge.ghpr-error {
+  color: var(--fgColor-danger, #cf222e);
+  border-color: var(--borderColor-danger-emphasis, #cf222e);
+  font-weight: 600;
+}
